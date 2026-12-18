@@ -67,11 +67,11 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 $('#projectsGrid').innerHTML = PROJECTS.map(p => `
-  <article class="project reveal${p.img ? ' has-shot' : ''}" data-cat="${p.c.join(' ')}">
-    ${p.img ? `<button class="shot" type="button" data-src="images/projects/${p.img}.jpg" data-title="${p.t}" aria-label="View screenshot of ${p.t}"><img src="images/projects/${p.img}.jpg" alt="Screenshot of ${p.t}" loading="lazy" width="960" height="600"><span class="shot-zoom"><i class="fas fa-expand"></i></span></button>` : ''}
+  <article class="project reveal" data-cat="${p.c.join(' ')}">
     <div class="p-top"><div class="icon"><i class="fas ${p.i}"></i></div><div class="orgs">${(p.o || []).map(orgLogo).join('')}</div><span class="badge ${p.live ? 'live' : ''}">${p.b}</span></div>
     <h3>${p.t}</h3><div class="meta">${p.d}</div><p>${p.p}</p>
     <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    ${p.img ? `<button class="shot-link" type="button" data-src="images/projects/${p.img}.jpg" data-title="${p.t}"><i class="far fa-image"></i> View screenshot</button>` : ''}
   </article>`).join('');
 
 $('#stackGrid').innerHTML = STACK.map(s => `
@@ -144,7 +144,7 @@ $('#filters').addEventListener('click', e => {
   const img = $('img', box), cap = $('figcaption', box);
   const close = () => { box.classList.remove('open'); document.body.style.overflow = ''; };
   $('#projectsGrid').addEventListener('click', e => {
-    const b = e.target.closest('.shot'); if (!b) return;
+    const b = e.target.closest('.shot-link'); if (!b) return;
     img.src = b.dataset.src; img.alt = 'Screenshot of ' + b.dataset.title; cap.textContent = b.dataset.title;
     box.classList.add('open'); document.body.style.overflow = 'hidden'; $('.lb-close', box).focus();
   });
