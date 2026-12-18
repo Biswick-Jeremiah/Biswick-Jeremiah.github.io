@@ -18,6 +18,28 @@ img{max-width:100%;display:block}
 .bg-glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 120%,rgba(0,224,138,.08),transparent 55%)}
 .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:200;box-shadow:0 0 12px var(--green)}
 
+/* swimming neural fish: pure CSS transforms (GPU), no JavaScript */
+.ai-fish-def{position:absolute}
+.school{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.swim{position:absolute;left:0;will-change:transform;animation:swimLR linear infinite}
+.bob{animation:bob 4s ease-in-out infinite}
+.fish{display:block;width:150px;height:75px;overflow:visible;filter:drop-shadow(0 0 8px rgba(0,224,138,.8)) drop-shadow(0 0 22px rgba(47,140,255,.35))}
+.fish-links{fill:rgba(0,224,138,.10);stroke:rgba(56,211,255,.9);stroke-width:1.4;stroke-linejoin:round}.fish-tail path{fill:rgba(47,140,255,.12);stroke:rgba(56,211,255,.9);stroke-width:1.4}
+.fish-nodes circle,.fish-tail circle{fill:#00e08a}.fish-nodes circle:nth-child(3n){fill:#2f8cff}
+.fish-eye{fill:#5dffb4;animation:eye 1.6s ease-in-out infinite}
+.fish-tail{transform-origin:30px 35px;animation:tail .7s ease-in-out infinite alternate}
+.s1{top:24%;animation-duration:34s;opacity:.95}
+.s2{top:58%;animation-duration:48s;animation-delay:-20s;opacity:.7}
+.s2 .fish{width:96px;height:48px}
+.s3{top:82%;animation-duration:58s;animation-delay:-30s;opacity:.55;animation-name:swimRL}
+.s3 .fish{width:76px;height:38px;transform:scaleX(-1)}
+.s2 .bob{animation-duration:5.5s;animation-delay:-2s}.s3 .bob{animation-duration:6.5s}
+@keyframes swimLR{from{transform:translateX(-180px)}to{transform:translateX(calc(100vw + 40px))}}
+@keyframes swimRL{from{transform:translateX(calc(100vw + 40px))}to{transform:translateX(-180px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-26px) rotate(3deg)}}
+@keyframes tail{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes eye{50%{fill:#38d3ff;r:5.2px}}
+
 /* nav */
 .navbar{position:fixed;top:0;width:100%;z-index:100;transition:.3s;background:rgba(4,7,10,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent}
 .navbar.scrolled{background:rgba(4,7,10,.82);border-bottom-color:var(--line)}
@@ -196,6 +218,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:v
   .chip-1{left:-18%}.chip-2{left:-22%}.chip-3{right:-18%}
 }
 @media(max-width:760px){
+  .s2{display:none}.s1 .fish{width:100px;height:50px}
   .hamburger{display:flex}
   .nav-menu{position:fixed;top:63px;right:0;left:0;flex-direction:column;background:rgba(4,7,10,.97);padding:14px 22px 24px;gap:4px;transform:translateY(-130%);transition:.35s;border-bottom:1px solid var(--line)}
   .nav-menu.active{transform:none}
