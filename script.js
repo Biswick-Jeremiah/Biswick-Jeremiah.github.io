@@ -1,12 +1,12 @@
 /* ---------- Content ---------- */
 const PROJECTS = [
-  {o:['mwapata'], t:'AgriTrace Malawi', d:'Oct 2026 – Ongoing · MwAPATA Institute, with Renai Labs', i:'fa-boxes-packing', c:['web','ml'], b:'Pilot', live:1,
+  {o:['mwapata'], t:'AgriTrace Malawi', img:'agritrace', d:'Oct 2026 – Ongoing · MwAPATA Institute, with Renai Labs', i:'fa-boxes-packing', c:['web','ml'], b:'Pilot', live:1,
    p:'Digital traceability and food-safety monitoring for small produce warehouses, piloted in Bvumbwe, Thyolo.',
    tags:['Traceability','Food safety','Machine learning']},
-  {o:['apa','luanar'], t:'MlimiEye', d:'Sept 2025 – Ongoing · CARP-E Grant, ACE II AF-APA (Co-PI, Lead Developer)', i:'fa-seedling', c:['ai','ml','web'], b:'Pilot', live:1,
+  {o:['apa','luanar'], t:'MlimiEye', img:'mlimieye', d:'Sept 2025 – Ongoing · CARP-E Grant, ACE II AF-APA (Co-PI, Lead Developer)', i:'fa-seedling', c:['ai','ml','web'], b:'Pilot', live:1,
    p:'A mobile app that helps farmers identify groundnut diseases from a leaf photo, piloted with farmers and extension officers in Lilongwe and Kasungu.',
    tags:['Mobile app','Computer vision','Agriculture']},
-  {o:['luanar'], t:'ChezaSphere: grounded research assistant', d:'LUANAR · LLM + retrieval', i:'fa-book-open-reader', c:['ai','web'], b:'LLM',
+  {o:['luanar'], t:'ChezaSphere: grounded research assistant', img:'chezasphere', d:'LUANAR · LLM + retrieval', i:'fa-book-open-reader', c:['ai','web'], b:'LLM',
    p:'A research assistant that answers from an indexed library of agricultural documents and cites its sources.',
    tags:['RAG','Django','Citations']},
   {t:'AI Agricultural Advisory Platform', d:'Mar 2025 – Ongoing', i:'fa-robot', c:['ai'], b:'LLM',
@@ -15,16 +15,16 @@ const PROJECTS = [
   {o:['luanar','ncst'], t:'Optimar AI', d:'Nov 2026 – Ongoing · LUANAR, supported by NCST (Co-ML Researcher)', i:'fa-industry', c:['ml','ai','research'], b:'Funded',
    p:'AI-driven recommender systems and deep learning to improve the efficiency of industrial operations.',
    tags:['Recommender systems','Deep learning','Python']},
-  {o:['luanar'], t:'LUANAR G.I.S.T', d:'Grant Intelligence System Toolkit', i:'fa-bullseye', c:['ai','web'], b:'Prototype',
+  {o:['luanar'], t:'LUANAR G.I.S.T', img:'gist', d:'Grant Intelligence System Toolkit', i:'fa-bullseye', c:['ai','web'], b:'Prototype',
    p:'A grant intelligence toolkit that helps researchers find, prioritise and prepare funding applications.',
    tags:['Django','LLMs','Workflow']},
   {o:['luanar'], t:'Solar PV forecasting for Malawi', d:'MSc capstone · 2024 – 2027', i:'fa-solar-panel', c:['ml','research'], b:'MSc',
    p:'Predictive analytics for day-ahead solar power forecasting in Malawi, linked to electricity cost modelling.',
    tags:['Forecasting','Machine learning','QGIS']},
-  {o:['nthawi'], t:'Nthawi Farms ERP', d:'Farm operations system', i:'fa-tractor', c:['web'], b:'Prototype',
+  {o:['nthawi'], t:'Nthawi Farms ERP', img:'nthawi-erp', d:'Farm operations system', i:'fa-tractor', c:['web'], b:'Prototype',
    p:"The farm's operations system, covering stock, sales and administration.",
    tags:['Django','ERP']},
-  {o:['nthawi'], t:'Nthawi Farms website', d:'Online ordering', i:'fa-store', c:['web'], b:'Live', live:1,
+  {o:['nthawi'], t:'Nthawi Farms website', img:'nthawi-web', d:'Online ordering', i:'fa-store', c:['web'], b:'Live', live:1,
    p:"The farm's website with online ordering for livestock, biochar, crops and seedlings.",
    tags:['Django','E-commerce','Responsive']},
   {o:['luanar'], t:'Amaranth value-chain study (FOODMA)', d:'Feb – Jul 2026 · LUANAR Bunda', i:'fa-wheat-awn', c:['research'], b:'Report',
@@ -67,7 +67,8 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 $('#projectsGrid').innerHTML = PROJECTS.map(p => `
-  <article class="project reveal" data-cat="${p.c.join(' ')}">
+  <article class="project reveal${p.img ? ' has-shot' : ''}" data-cat="${p.c.join(' ')}">
+    ${p.img ? `<button class="shot" type="button" data-src="images/projects/${p.img}.jpg" data-title="${p.t}" aria-label="View screenshot of ${p.t}"><img src="images/projects/${p.img}.jpg" alt="Screenshot of ${p.t}" loading="lazy" width="960" height="600"><span class="shot-zoom"><i class="fas fa-expand"></i></span></button>` : ''}
     <div class="p-top"><div class="icon"><i class="fas ${p.i}"></i></div><div class="orgs">${(p.o || []).map(orgLogo).join('')}</div><span class="badge ${p.live ? 'live' : ''}">${p.b}</span></div>
     <h3>${p.t}</h3><div class="meta">${p.d}</div><p>${p.p}</p>
     <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
@@ -133,6 +134,23 @@ $('#filters').addEventListener('click', e => {
     if (show) { p.classList.remove('in'); requestAnimationFrame(() => p.classList.add('in')); }
   });
 });
+
+/* ---------- Screenshot lightbox ---------- */
+(function () {
+  const box = document.createElement('div');
+  box.className = 'lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+  box.innerHTML = '<button class="lb-close" aria-label="Close"><i class="fas fa-xmark"></i></button><figure><img alt=""><figcaption></figcaption></figure>';
+  document.body.appendChild(box);
+  const img = $('img', box), cap = $('figcaption', box);
+  const close = () => { box.classList.remove('open'); document.body.style.overflow = ''; };
+  $('#projectsGrid').addEventListener('click', e => {
+    const b = e.target.closest('.shot'); if (!b) return;
+    img.src = b.dataset.src; img.alt = 'Screenshot of ' + b.dataset.title; cap.textContent = b.dataset.title;
+    box.classList.add('open'); document.body.style.overflow = 'hidden'; $('.lb-close', box).focus();
+  });
+  box.addEventListener('click', e => { if (e.target === box || e.target.closest('.lb-close')) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
 
 /* ---------- Project card spotlight + tilt (desktop only) ---------- */
 if (matchMedia('(hover:hover)').matches) {
