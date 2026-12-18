@@ -19,22 +19,34 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261222">
+<link rel="stylesheet" href="style.css?v=20261223">
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="bg-glow" aria-hidden="true"></div>
-<svg class="ai-fish-def" width="0" height="0" aria-hidden="true"><defs>
-  <symbol id="neuralFish" viewBox="0 0 140 70">
-    <g class="fish-tail"><path d="M30 35 L4 14 M30 35 L4 56 M4 14 L12 35 L4 56 M30 35 L12 35" /><circle cx="4" cy="14" r="2.4"/><circle cx="4" cy="56" r="2.4"/><circle cx="12" cy="35" r="2.4"/></g>
-    <path class="fish-links" d="M30 35 L52 16 L80 10 L106 18 L126 35 L106 52 L80 60 L52 54 Z M52 16 L66 35 L52 54 M80 10 L66 35 L80 60 M80 10 L96 35 L80 60 M106 18 L96 35 L106 52 M30 35 L66 35 L96 35 L126 35"/>
-    <g class="fish-nodes"><circle cx="30" cy="35" r="3"/><circle cx="52" cy="16" r="3"/><circle cx="80" cy="10" r="3"/><circle cx="106" cy="18" r="3"/><circle cx="126" cy="35" r="3"/><circle cx="106" cy="52" r="3"/><circle cx="80" cy="60" r="3"/><circle cx="52" cy="54" r="3"/><circle cx="66" cy="35" r="3"/><circle cx="96" cy="35" r="3"/></g>
-    <circle class="fish-eye" cx="112" cy="30" r="4.2"/>
+<svg class="ai-jelly-def" width="0" height="0" aria-hidden="true"><defs>
+  <radialGradient id="bellGlow" cx="50%" cy="35%" r="65%"><stop offset="0" stop-color="#5dffb4" stop-opacity=".35"/><stop offset="1" stop-color="#2f8cff" stop-opacity=".05"/></radialGradient>
+  <symbol id="neuralJelly" viewBox="0 0 100 150">
+    <g class="tentacles">
+      <path class="t t1" d="M22 52 q-7 16 0 32 q7 16 0 32 q-5 12 0 24"/>
+      <path class="t t2" d="M36 54 q6 15 0 30 q-6 15 0 30"/>
+      <path class="t t3" d="M50 55 q-6 17 0 34 q6 17 0 34 q-4 9 0 16"/>
+      <path class="t t4" d="M64 54 q-6 15 0 30 q6 15 0 30"/>
+      <path class="t t5" d="M78 52 q7 16 0 32 q-7 16 0 32 q5 12 0 24"/>
+    </g>
+    <g class="bell">
+      <path class="bell-shape" d="M8 52 Q8 8 50 6 Q92 8 92 52 Q85 47 78 52 Q71 47 64 52 Q57 47 50 52 Q43 47 36 52 Q29 47 22 52 Q15 47 8 52 Z"/>
+      <path class="bell-net" d="M28 34 L50 20 L72 34 L62 44 L50 34 L38 44 Z M28 34 L38 44 M72 34 L62 44 M50 20 L50 34 M22 46 L28 34 M78 46 L72 34"/>
+      <g class="bell-nodes"><circle cx="50" cy="20" r="2.6"/><circle cx="28" cy="34" r="2.4"/><circle cx="72" cy="34" r="2.4"/><circle cx="50" cy="34" r="2.8"/><circle cx="38" cy="44" r="2.2"/><circle cx="62" cy="44" r="2.2"/><circle cx="22" cy="46" r="2"/><circle cx="78" cy="46" r="2"/></g>
+      <circle class="core" cx="50" cy="34" r="5"/>
+    </g>
   </symbol></defs></svg>
-<div class="school" aria-hidden="true">
-  <div class="swim s1"><div class="bob"><svg class="fish"><use href="#neuralFish"/></svg></div></div>
-  <div class="swim s2"><div class="bob"><svg class="fish"><use href="#neuralFish"/></svg></div></div>
-  <div class="swim s3"><div class="bob"><svg class="fish"><use href="#neuralFish"/></svg></div></div>
+<div class="bloom" aria-hidden="true">
+  <div class="drift j1"><div class="sway"><svg class="jelly"><use href="#neuralJelly"/></svg></div></div>
+  <div class="drift j2"><div class="sway"><svg class="jelly"><use href="#neuralJelly"/></svg></div></div>
+  <div class="drift j3"><div class="sway"><svg class="jelly"><use href="#neuralJelly"/></svg></div></div>
+  <div class="drift j4"><div class="sway"><svg class="jelly"><use href="#neuralJelly"/></svg></div></div>
+  <div class="drift j5"><div class="sway"><svg class="jelly"><use href="#neuralJelly"/></svg></div></div>
 </div>
 <div class="progress" id="progress"></div>
 
@@ -206,6 +218,6 @@
 
 <footer><div class="container"><p>&copy; <span id="year">2026</span> Biswick Jeremiah · Lilongwe, Malawi</p></div></footer>
 
-<script src="script.js?v=20261222"></script>
+<script src="script.js?v=20261223"></script>
 </body>
 </html>
