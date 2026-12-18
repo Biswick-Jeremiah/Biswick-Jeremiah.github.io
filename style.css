@@ -191,6 +191,21 @@ h1{font-size:clamp(2.3rem,5.4vw,4rem);line-height:1.08;font-weight:800;letter-sp
 footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted);font-size:.88rem}
 
 /* responsive */
+/* split badges (label | value) */
+.badges{display:flex;flex-wrap:wrap;gap:12px}
+.badge-link{display:inline-flex;align-items:stretch;border-radius:8px;overflow:hidden;font-family:var(--mono);font-size:.78rem;letter-spacing:1.6px;text-transform:uppercase;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 6px 18px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s}
+.b-label{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#04070a;color:#e6f1ec}
+.b-value{display:flex;align-items:center;padding:9px 16px;font-weight:700;color:#021014;letter-spacing:2px}
+.b-blue .b-value{background:#4f8ff7;color:#fff}
+.b-green .b-value{background:#00e08a}
+.b-cyan .b-value{background:#38d3ff}
+.badge-link:hover{transform:translateY(-3px)}
+.b-blue:hover{box-shadow:0 10px 26px rgba(79,143,247,.45)}
+.b-green:hover{box-shadow:0 10px 26px rgba(0,224,138,.4)}
+.b-cyan:hover{box-shadow:0 10px 26px rgba(56,211,255,.4)}
+.badge-link:hover .b-label i{color:var(--green2)}
+.contact-badges{margin-top:20px}
+
 /* partners marquee (moves left to right) */
 .partners{padding:26px 0 18px;border-block:1px solid var(--line);background:rgba(4,12,18,.45);backdrop-filter:blur(8px)}
 .partners-label{text-align:center;font-family:var(--mono);font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
@@ -222,7 +237,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:v
 .contact-actions{display:flex;flex-direction:column;gap:12px}
 @media(max-width:960px){
   .hero-container{grid-template-columns:1fr;gap:40px;text-align:center}
-  .lead{margin-inline:auto}.hero-buttons,.hero-social{justify-content:center}
+  .lead{margin-inline:auto}.hero-buttons,.hero-social,.hero-content .badges{justify-content:center}
   .typed-line{min-height:3.4em}
   .about-grid{grid-template-columns:1fr}
   .chip-1{left:-18%}.chip-2{left:-22%}.chip-3{right:-18%}
