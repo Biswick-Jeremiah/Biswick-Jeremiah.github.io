@@ -1,35 +1,35 @@
 /* ---------- Content ---------- */
 const PROJECTS = [
   {o:['mwapata'], t:'AgriTrace Malawi', d:'Oct 2026 – Ongoing · MwAPATA Institute, with Renai Labs', i:'fa-boxes-packing', c:['web','ml'], b:'Pilot', live:1,
-   p:'Offline-first digital traceability and storage monitoring for small produce warehouses in Bvumbwe, Thyolo. Digital lot records, sensor ingestion, a rules engine for food-safety alerts and a machine-learning risk model for maize, beans and groundnuts.',
-   tags:['Django','Celery','Offline-first','Sensors','ML risk model']},
-  {o:['apa','luanar'], t:'MlimiEye: AI plant doctor', d:'Sept 2025 – Ongoing · CARP-E Grant, ACE II AF-APA (Co-PI, Lead Developer)', i:'fa-seedling', c:['ai','ml','web'], b:'Pilot', live:1,
-   p:'Android app that diagnoses groundnut diseases from a leaf photo, with a confidence score and both modern and indigenous treatment advice. Runs a MobileNetV3 CNN fine-tuned on groundnut leaves, fully on-device and offline. Piloted with farmers and extension officers in Lilongwe and Kasungu.',
-   tags:['Kotlin','MobileNetV3','TensorFlow','On-device AI']},
+   p:'Digital traceability and food-safety monitoring for small produce warehouses, piloted in Bvumbwe, Thyolo.',
+   tags:['Traceability','Food safety','Machine learning']},
+  {o:['apa','luanar'], t:'MlimiEye', d:'Sept 2025 – Ongoing · CARP-E Grant, ACE II AF-APA (Co-PI, Lead Developer)', i:'fa-seedling', c:['ai','ml','web'], b:'Pilot', live:1,
+   p:'A mobile app that helps farmers identify groundnut diseases from a leaf photo, piloted with farmers and extension officers in Lilongwe and Kasungu.',
+   tags:['Mobile app','Computer vision','Agriculture']},
   {o:['luanar'], t:'ChezaSphere: grounded research assistant', d:'LUANAR · LLM + retrieval', i:'fa-book-open-reader', c:['ai','web'], b:'LLM',
-   p:'A research assistant that answers only from an indexed library of real agricultural documents, cites the passage behind every finding, and says "not found" when evidence is missing. Includes an experiment harness that compares models with and without retrieval.',
-   tags:['RAG','BM25 + vectors','Django','Citations','Evaluation']},
+   p:'A research assistant that answers from an indexed library of agricultural documents and cites its sources.',
+   tags:['RAG','Django','Citations']},
   {t:'AI Agricultural Advisory Platform', d:'Mar 2025 – Ongoing', i:'fa-robot', c:['ai'], b:'LLM',
-   p:'Retrieval-Augmented Generation advisory for Malawian farmers. FAISS vector search, NVIDIA embeddings and a curated agricultural knowledge base feed LLaMA 3.1 (70B) to give localised, context-aware recommendations.',
-   tags:['LLaMA 3.1','FAISS','Embeddings','Python']},
+   p:'An AI advisory assistant that gives Malawian farmers localised, context-aware recommendations.',
+   tags:['LLMs','RAG','Python']},
   {o:['luanar','ncst'], t:'Optimar AI', d:'Nov 2026 – Ongoing · LUANAR, supported by NCST (Co-ML Researcher)', i:'fa-industry', c:['ml','ai','research'], b:'Funded',
-   p:'AI-driven recommender systems and deep learning to optimise industrial operations and improve efficiency, co-developing the machine-learning models.',
+   p:'AI-driven recommender systems and deep learning to improve the efficiency of industrial operations.',
    tags:['Recommender systems','Deep learning','Python']},
   {o:['luanar'], t:'LUANAR G.I.S.T', d:'Grant Intelligence System Toolkit', i:'fa-bullseye', c:['ai','web'], b:'Prototype',
-   p:'A virtual research development officer: scouts funding calls, tracks and prioritises them, recommends teams and partners from CV and MoU registers, and helps draft winning proposals with AI. A person always approves before anything is finalised.',
-   tags:['Django','LLM drafting','Scoring','Workflow']},
+   p:'A grant intelligence toolkit that helps researchers find, prioritise and prepare funding applications.',
+   tags:['Django','LLMs','Workflow']},
   {o:['luanar'], t:'Solar PV forecasting for Malawi', d:'MSc capstone · 2024 – 2027', i:'fa-solar-panel', c:['ml','research'], b:'MSc',
-   p:'Predictive analytics framework for day-ahead solar PV forecasting with Random Forest and LSTM models, linked to electricity cost modelling and solar–hydropower mapping in QGIS.',
-   tags:['LSTM','Random Forest','QGIS','Time series']},
+   p:'Predictive analytics for day-ahead solar power forecasting in Malawi, linked to electricity cost modelling.',
+   tags:['Forecasting','Machine learning','QGIS']},
   {o:['nthawi'], t:'Nthawi Farms ERP', d:'Farm operations system', i:'fa-tractor', c:['web'], b:'Prototype',
-   p:"The farm's own ERP built to designed screens: stock, sales and operations with a data admin for the owner, ready for client handover and production deployment.",
-   tags:['Django','Docker','Caddy','SQLite']},
+   p:"The farm's operations system, covering stock, sales and administration.",
+   tags:['Django','ERP']},
   {o:['nthawi'], t:'Nthawi Farms website', d:'Online ordering', i:'fa-store', c:['web'], b:'Live', live:1,
-   p:'Website with online ordering for livestock, biochar, crops and seedlings. Farm, depot or delivery options; payment by cash, mobile money or bank; staff manage everything in the Django admin.',
-   tags:['Django','E-commerce','SEO','Responsive']},
+   p:"The farm's website with online ordering for livestock, biochar, crops and seedlings.",
+   tags:['Django','E-commerce','Responsive']},
   {o:['luanar'], t:'Amaranth value-chain study (FOODMA)', d:'Feb – Jul 2026 · LUANAR Bunda', i:'fa-wheat-awn', c:['research'], b:'Report',
-   p:'Programmed household survey instruments in Survey Solutions, led the socioeconomic technical report and is leading the co-authored working paper on adoption and market dynamics across Mzimba, Kasungu and Salima.',
-   tags:['Survey Solutions','Econometrics','Stata','R']},
+   p:'Household survey and socioeconomic assessment of improved amaranth varieties across three districts.',
+   tags:['Survey design','Econometrics','Stata','R']},
   {t:'Survey data systems', d:'CRIM II · ANARMAC honey · SMARTEX', i:'fa-database', c:['research'], b:'Delivered',
    p:'A 200+ question KoboToolbox instrument for a 400-household UNDP baseline, honey value-chain data with Power BI dashboards, and a 24-enumerator field operation with built-in validation logic.',
    tags:['KoboToolbox','Power BI','Stata','Field QA']}
@@ -169,16 +169,16 @@ const SNIPPETS = [
   ['rag_pipeline.py', `# grounded advice for farmers
 def answer(question):
     vec = embed(question)
-    docs = faiss_index.search(vec, k=5)
+    docs = index.search(vec, k=5)
     prompt = build_prompt(question, docs)
-    reply = llama3_70b(prompt)
+    reply = llm(prompt)
     return cite(reply, docs)`, ['embed', 'retrieve', 'augment', 'generate', 'cite', 'answer']],
-  ['mlimieye_train.py', `# groundnut leaf disease CNN
-base = MobileNetV3(weights="imagenet")
+  ['leaf_classifier.py', `# groundnut leaf disease CNN
+base = pretrained_cnn()
 model = Sequential([base, Dense(5)])
 model.fit(leaf_images, labels,
           epochs=30, validation_split=0.2)
-model.export("mlimieye.tflite")`, ['leaf', 'conv', 'pool', 'dense', 'rust', '0.96']],
+model.export("classifier")`, ['leaf', 'conv', 'pool', 'dense', 'rust', '0.96']],
   ['solar_lstm.py', `# day-ahead solar PV forecast
 x = window(irradiance, temp, hours=24)
 net = LSTM(64) >> Dense(1)
