@@ -112,6 +112,42 @@ addEventListener('load', () => {
   }
 });
 
+/* ---------- Avatar flies from the hero into the nav corner as you scroll ---------- */
+(() => {
+  const hero = $('.avatar-anim'), mark = $('.logo-mark'), logo = $('.nav-logo');
+  if (!hero || !mark) return;
+  const fly = document.createElement('img');
+  fly.className = 'avatar-fly'; fly.alt = ''; fly.src = hero.src;
+  fly.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+  document.body.appendChild(fly);
+  new MutationObserver(() => { fly.src = hero.src; }).observe(hero, { attributes: true, attributeFilter: ['src'] });
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  let start = 0, ticking = false;
+  const measure = () => {           // where the flight begins, in viewport px of the hero's top
+    const top = hero.getBoundingClientRect().top + scrollY;
+    start = Math.min(top, innerHeight * .55);
+  };
+  const update = () => {
+    ticking = false;
+    const r = hero.getBoundingClientRect(), t = mark.getBoundingClientRect();
+    const end = t.top - r.height * .35;             // done when the hero is mostly under the nav
+    const p = Math.min(1, Math.max(0, (start - r.top) / (start - end)));
+    if (p <= 0) { fly.style.visibility = 'hidden'; hero.style.visibility = ''; logo.classList.remove('has-avatar'); fly.classList.remove('docked'); return; }
+    const e = ease(p), size = t.width + 2, tx = t.left + (t.width - size) / 2, ty = t.top + (t.height - size) / 2;
+    const w = r.width + (size - r.width) * e, x = r.left + (tx - r.left) * e, y = r.top + (ty - r.top) * e;
+    fly.style.width = fly.style.height = w + 'px';
+    fly.style.transform = `translate(${x}px,${y}px)`;
+    fly.style.visibility = 'visible'; hero.style.visibility = 'hidden';
+    logo.classList.toggle('has-avatar', p > .85);
+    fly.classList.toggle('docked', p >= 1);
+  };
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', () => { measure(); req(); });
+  addEventListener('load', () => { measure(); req(); });
+  measure(); update();
+})();
+
 /* ---------- Nav ---------- */
 const navbar = $('#navbar'), hamburger = $('#hamburger'), navMenu = $('#navMenu'), progress = $('#progress');
 hamburger.addEventListener('click', () => {

@@ -196,6 +196,12 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:v
 /* animated avatar: its own ring is drawn inside the image */
 .profile-photo.avatar-anim{border:0;box-shadow:0 0 60px rgba(0,224,138,.25),0 0 120px rgba(47,140,255,.15)}
 
+/* avatar that flies into the nav corner on scroll */
+.avatar-fly{position:fixed;left:0;top:0;z-index:120;border-radius:50%;transform-origin:0 0;will-change:transform;pointer-events:none;visibility:hidden;cursor:pointer}
+.avatar-fly.docked{pointer-events:auto;box-shadow:0 0 0 2px rgba(0,224,138,.6),0 0 18px rgba(0,224,138,.45)}
+.logo-mark{transition:opacity .25s,transform .25s}
+.nav-logo.has-avatar .logo-mark{opacity:0;transform:scale(.6)}
+
 /* split badges (label | value) */
 .badges{display:flex;flex-wrap:wrap;gap:12px}
 .badge-link{display:inline-flex;align-items:stretch;border-radius:8px;overflow:hidden;font-family:var(--mono);font-size:.78rem;letter-spacing:1.6px;text-transform:uppercase;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 6px 18px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s}
