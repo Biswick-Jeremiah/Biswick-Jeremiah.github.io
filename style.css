@@ -193,6 +193,9 @@ h1{font-size:clamp(2.3rem,5.4vw,4rem);line-height:1.08;font-weight:800;letter-sp
 footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted);font-size:.88rem}
 
 /* responsive */
+/* animated avatar: its own ring is drawn inside the image */
+.profile-photo.avatar-anim{border:0;box-shadow:0 0 60px rgba(0,224,138,.25),0 0 120px rgba(47,140,255,.15)}
+
 /* split badges (label | value) */
 .badges{display:flex;flex-wrap:wrap;gap:12px}
 .badge-link{display:inline-flex;align-items:stretch;border-radius:8px;overflow:hidden;font-family:var(--mono);font-size:.78rem;letter-spacing:1.6px;text-transform:uppercase;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 6px 18px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s}

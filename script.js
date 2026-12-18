@@ -104,6 +104,14 @@ $('#year').textContent = new Date().getFullYear();
 /* ---------- Partner logos marquee: duplicate the row for a seamless loop ---------- */
 (function () { const t = $('#marquee'); if (t) t.innerHTML += t.innerHTML; t.innerHTML += t.innerHTML; })();
 
+/* ---------- Animated avatar: swap in after the page has loaded so it never slows first paint ---------- */
+addEventListener('load', () => {
+  const a = $('.avatar-anim');
+  if (a && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    const pre = new Image(); pre.onload = () => { a.src = a.dataset.anim; }; pre.src = a.dataset.anim;
+  }
+});
+
 /* ---------- Nav ---------- */
 const navbar = $('#navbar'), hamburger = $('#hamburger'), navMenu = $('#navMenu'), progress = $('#progress');
 hamburger.addEventListener('click', () => {
