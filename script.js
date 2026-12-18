@@ -74,9 +74,23 @@ $('#projectsGrid').innerHTML = PROJECTS.map(p => `
     ${p.img ? `<button class="shot-link" type="button" data-src="images/projects/${p.img}.jpg" data-title="${p.t}"><i class="far fa-image"></i> View screenshot</button>` : ''}
   </article>`).join('');
 
+// brand logo (local SVG) or a Font Awesome fallback for each tool
+const ICON = {
+  'Python':'python','Scikit-learn':'scikitlearn','TensorFlow':'tensorflow','Pandas':'pandas','NumPy':'numpy',
+  'Django':'django','Android':'android','HTML / CSS / JS':'html5','Docker':'docker','Celery':'celery','SQL':'postgresql',
+  'R (advanced)':'r','ggplot2':'r','Looker Studio':'looker','QGIS':'qgis','ArcGIS':'arcgis','Airtable':'airtable','LLaMA':'meta'
+};
+const FA = {
+  'LLMs':'fa-brain','RAG':'fa-magnifying-glass','Fine-tuning':'fa-sliders','FAISS':'fa-database','Embeddings':'fa-diagram-project',
+  'Prompt engineering':'fa-terminal','Random Forest':'fa-tree','LSTM':'fa-wave-square','CNN':'fa-eye',
+  'Stata (advanced)':'fa-chart-simple','SPSS':'fa-chart-pie','Excel (advanced)':'fa-table','KoboToolbox':'fa-clipboard-check',
+  'ODK':'fa-mobile-screen','Survey Solutions':'fa-list-check','CAPI design':'fa-tablet-screen-button','Data QA':'fa-shield-halved',
+  'Power BI':'fa-chart-column','SharePoint':'fa-share-nodes','Power Automate':'fa-bolt'
+};
+const pill = x => `<span class="pill">${ICON[x] ? `<img src="images/icons/${ICON[x]}.svg" alt="" width="16" height="16" loading="lazy">` : FA[x] ? `<i class="fas ${FA[x]}"></i>` : ''}${x}</span>`;
 $('#stackGrid').innerHTML = STACK.map(s => `
   <div class="stack-card reveal"><h3><i class="fas ${s[0]}"></i>${s[1]}</h3>
-  <div class="pills">${s[2].map(x => `<span class="pill">${x}</span>`).join('')}</div></div>`).join('');
+  <div class="pills">${s[2].map(pill).join('')}</div></div>`).join('');
 
 $('#timeline').innerHTML = EXP.map(e => `
   <div class="t-item reveal ${e[4] || ''}"><div class="t-body"><div class="meta">${e[0]}${e[4] ? ' <span class="badge live">Upcoming</span>' : ''}</div><h3>${e[1]}</h3><h4>${e[2]}</h4>

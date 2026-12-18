@@ -163,7 +163,9 @@ h1{font-size:clamp(2.3rem,5.4vw,4rem);line-height:1.08;font-weight:800;letter-sp
 .stack-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
 .stack-card h3{font-size:1rem;color:var(--green2);margin-bottom:14px;display:flex;gap:10px;align-items:center}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{font-size:.82rem;padding:6px 12px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:.2s;cursor:default}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;padding:7px 12px;border-radius:6px;background:#04070a;border:1px solid rgba(255,255,255,.07);color:#e6f1ec;transition:.2s;cursor:default}
+.pill img{width:16px;height:16px;flex:none}
+.pill i{color:var(--cyan);font-size:.85rem;width:16px;text-align:center}
 .pill:hover{background:rgba(0,224,138,.12);border-color:var(--green);transform:translateY(-3px);color:var(--green2)}
 
 /* timeline */
