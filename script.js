@@ -1,120 +1,306 @@
-// Mobile Navigation Toggle
-const hamburger = document.querySelector('.hamburger');
-const navMenu = document.querySelector('.nav-menu');
+/* ---------- Content ---------- */
+const PROJECTS = [
+  {o:['mwapata'], t:'AgriTrace Malawi', d:'Oct 2026 – Ongoing · MwAPATA Institute, with Renai Labs', i:'fa-boxes-packing', c:['web','ml'], b:'Pilot', live:1,
+   p:'Offline-first digital traceability and storage monitoring for small produce warehouses in Bvumbwe, Thyolo. Digital lot records, sensor ingestion, a rules engine for food-safety alerts and a machine-learning risk model for maize, beans and groundnuts.',
+   tags:['Django','Celery','Offline-first','Sensors','ML risk model']},
+  {o:['apa','luanar'], t:'MlimiEye: AI plant doctor', d:'Sept 2025 – Ongoing · CARP-E Grant, ACE II AF-APA (Co-PI, Lead Developer)', i:'fa-seedling', c:['ai','ml','web'], b:'Pilot', live:1,
+   p:'Android app that diagnoses groundnut diseases from a leaf photo, with a confidence score and both modern and indigenous treatment advice. Runs a MobileNetV3 CNN fine-tuned on groundnut leaves, fully on-device and offline. Piloted with farmers and extension officers in Lilongwe and Kasungu.',
+   tags:['Kotlin','MobileNetV3','TensorFlow','On-device AI']},
+  {o:['luanar'], t:'ChezaSphere: grounded research assistant', d:'LUANAR · LLM + retrieval', i:'fa-book-open-reader', c:['ai','web'], b:'LLM',
+   p:'A research assistant that answers only from an indexed library of real agricultural documents, cites the passage behind every finding, and says "not found" when evidence is missing. Includes an experiment harness that compares models with and without retrieval.',
+   tags:['RAG','BM25 + vectors','Django','Citations','Evaluation']},
+  {t:'AI Agricultural Advisory Platform', d:'Mar 2025 – Ongoing', i:'fa-robot', c:['ai'], b:'LLM',
+   p:'Retrieval-Augmented Generation advisory for Malawian farmers. FAISS vector search, NVIDIA embeddings and a curated agricultural knowledge base feed LLaMA 3.1 (70B) to give localised, context-aware recommendations.',
+   tags:['LLaMA 3.1','FAISS','Embeddings','Python']},
+  {o:['luanar','ncst'], t:'Optimar AI', d:'Nov 2026 – Ongoing · LUANAR, supported by NCST (Co-ML Researcher)', i:'fa-industry', c:['ml','ai','research'], b:'Funded',
+   p:'AI-driven recommender systems and deep learning to optimise industrial operations and improve efficiency, co-developing the machine-learning models.',
+   tags:['Recommender systems','Deep learning','Python']},
+  {o:['luanar'], t:'LUANAR G.I.S.T', d:'Grant Intelligence System Toolkit', i:'fa-bullseye', c:['ai','web'], b:'Prototype',
+   p:'A virtual research development officer: scouts funding calls, tracks and prioritises them, recommends teams and partners from CV and MoU registers, and helps draft winning proposals with AI. A person always approves before anything is finalised.',
+   tags:['Django','LLM drafting','Scoring','Workflow']},
+  {o:['luanar'], t:'Solar PV forecasting for Malawi', d:'MSc capstone · 2024 – 2027', i:'fa-solar-panel', c:['ml','research'], b:'MSc',
+   p:'Predictive analytics framework for day-ahead solar PV forecasting with Random Forest and LSTM models, linked to electricity cost modelling and solar–hydropower mapping in QGIS.',
+   tags:['LSTM','Random Forest','QGIS','Time series']},
+  {o:['nthawi'], t:'Nthawi Farms ERP', d:'Farm operations system', i:'fa-tractor', c:['web'], b:'Prototype',
+   p:"The farm's own ERP built to designed screens: stock, sales and operations with a data admin for the owner, ready for client handover and production deployment.",
+   tags:['Django','Docker','Caddy','SQLite']},
+  {o:['nthawi'], t:'Nthawi Farms website', d:'Online ordering', i:'fa-store', c:['web'], b:'Live', live:1,
+   p:'Website with online ordering for livestock, biochar, crops and seedlings. Farm, depot or delivery options; payment by cash, mobile money or bank; staff manage everything in the Django admin.',
+   tags:['Django','E-commerce','SEO','Responsive']},
+  {o:['luanar'], t:'Amaranth value-chain study (FOODMA)', d:'Feb – Jul 2026 · LUANAR Bunda', i:'fa-wheat-awn', c:['research'], b:'Report',
+   p:'Programmed household survey instruments in Survey Solutions, led the socioeconomic technical report and is leading the co-authored working paper on adoption and market dynamics across Mzimba, Kasungu and Salima.',
+   tags:['Survey Solutions','Econometrics','Stata','R']},
+  {t:'Survey data systems', d:'CRIM II · ANARMAC honey · SMARTEX', i:'fa-database', c:['research'], b:'Delivered',
+   p:'A 200+ question KoboToolbox instrument for a 400-household UNDP baseline, honey value-chain data with Power BI dashboards, and a 24-enumerator field operation with built-in validation logic.',
+   tags:['KoboToolbox','Power BI','Stata','Field QA']}
+];
 
-if (hamburger && navMenu) {
-    hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
-    });
+const STACK = [
+  ['fa-brain','AI & LLMs',['LLMs','RAG','Fine-tuning','FAISS','Embeddings','Prompt engineering','LLaMA']],
+  ['fa-chart-line','Machine learning',['Python','Scikit-learn','TensorFlow','Random Forest','LSTM','CNN','Pandas','NumPy']],
+  ['fa-code','Web & apps',['Django','Android','HTML / CSS / JS','Docker','Celery','SQL']],
+  ['fa-chart-column','Statistics & econometrics',['R (advanced)','Stata (advanced)','SPSS','Excel (advanced)','ggplot2']],
+  ['fa-clipboard-list','Data collection',['KoboToolbox','ODK','Survey Solutions','CAPI design','Data QA']],
+  ['fa-map','Dashboards & GIS',['Power BI','Looker Studio','QGIS','ArcGIS','SharePoint','Power Automate','Airtable']]
+];
 
-    // Close mobile menu when clicking on a link
-    document.querySelectorAll('.nav-menu a').forEach(n => n.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
+const EXP = [
+  ['Starting January 2027','Early Career Researcher','African Centre of Excellence in Agricultural Policy Analysis (ACE II APA), LUANAR',['Joining the APA team at LUANAR as an Early Career Researcher, building on the CARP-E groundnut disease prediction work'],'soon'],
+  ['Starting January 2027','Lead IT and Marketing Specialist','Nthawi Farms, Malawi',['Leading the farm\'s IT systems (website, online ordering and ERP) and its marketing and brand'],'soon'],
+  ['Feb 2026 – Jul 2026','Research Associate, Amaranth Socioeconomic Study (FOODMA)','Directorate of Research and Outreach, LUANAR Bunda College',['Programmed household survey instruments in Survey Solutions with validation and skip logic','Leading role in the socioeconomic technical report and the co-authored working paper on adoption and market dynamics']],
+  ['Oct 2024 – Aug 2026','Internship','Directorate of Research and Outreach (DRO), LUANAR, Lilongwe',['Designed and maintained research databases on SharePoint','Automated approval workflows with Power Automate, cutting processing time for research outputs','Produced visualisations and reports for senior leadership and external stakeholders']],
+  ['Jan 2024 – Feb 2024','Monitoring and Evaluation Intern','Ministry of Agriculture, Lilongwe',['Collected, calculated and visualised monthly farmgate prices for national market monitoring']],
+  ['Jun 2023 – Aug 2023','Research Intern, Policy Analysis','National Planning Commission, Lilongwe',['Econometric analysis of national economic policies in Stata','Contributed to data-driven policy briefs for senior government officials']]
+];
+
+const CONSULT = [
+  ['Sep 2025 – Jan 2026','Data Management and Analysis Associate','ANARMAC · Honey Value Chain Study · six districts','KoboToolbox questionnaires, Stata analysis, and Power BI dashboards of national honey production estimates.'],
+  ['Sep 2025','Data Management Consultant, CRIM II','UNDP Malawi, through LUANAR · Mzimba and Kasungu','200+ question KoboToolbox instrument for a 400-household baseline, delivered analysis-ready on time and within budget.'],
+  ['Jun 2024 – Sep 2024','Data Manager and Field Supervisor, SMARTEX','LUANAR / NORHED','Supervised 24 enumerators, built validation logic that cut post-survey cleaning, trained staff on mobile data entry.']
+];
+
+/* ---------- Render ---------- */
+const ORG = {luanar:'LUANAR', apa:'ACE II APA, LUANAR', ncst:'NCST Malawi', nthawi:'Nthawi Farms', mwapata:'MwAPATA Institute'};
+const orgLogo = k => `<span class="org" title="${ORG[k]}"><img src="images/logos/${k}-hd.png" alt="${ORG[k]} logo" loading="lazy"></span>`;
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+$('#projectsGrid').innerHTML = PROJECTS.map(p => `
+  <article class="project reveal" data-cat="${p.c.join(' ')}">
+    <div class="p-top"><div class="icon"><i class="fas ${p.i}"></i></div><div class="orgs">${(p.o || []).map(orgLogo).join('')}</div><span class="badge ${p.live ? 'live' : ''}">${p.b}</span></div>
+    <h3>${p.t}</h3><div class="meta">${p.d}</div><p>${p.p}</p>
+    <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+  </article>`).join('');
+
+$('#stackGrid').innerHTML = STACK.map(s => `
+  <div class="stack-card reveal"><h3><i class="fas ${s[0]}"></i>${s[1]}</h3>
+  <div class="pills">${s[2].map(x => `<span class="pill">${x}</span>`).join('')}</div></div>`).join('');
+
+$('#timeline').innerHTML = EXP.map(e => `
+  <div class="t-item reveal ${e[4] || ''}"><div class="t-body"><div class="meta">${e[0]}${e[4] ? ' <span class="badge live">Upcoming</span>' : ''}</div><h3>${e[1]}</h3><h4>${e[2]}</h4>
+  <ul>${e[3].map(x => `<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+
+$('#consult').innerHTML = CONSULT.map(c => `
+  <div class="card reveal"><div class="meta">${c[0]}</div><h3>${c[1]}</h3><p class="meta" style="color:var(--muted)">${c[2]}</p><p>${c[3]}</p></div>`).join('');
+
+$('#year').textContent = new Date().getFullYear();
+
+/* ---------- Partner logos marquee: duplicate the row for a seamless loop ---------- */
+(function () { const t = $('#marquee'); if (t) t.innerHTML += t.innerHTML; t.innerHTML += t.innerHTML; })();
+
+/* ---------- Nav ---------- */
+const navbar = $('#navbar'), hamburger = $('#hamburger'), navMenu = $('#navMenu'), progress = $('#progress');
+hamburger.addEventListener('click', () => {
+  const open = navMenu.classList.toggle('active');
+  hamburger.classList.toggle('active', open);
+  hamburger.setAttribute('aria-expanded', open);
+});
+$$('.nav-menu a').forEach(a => a.addEventListener('click', () => { navMenu.classList.remove('active'); hamburger.classList.remove('active'); }));
+const sections = $$('section[id]');
+addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', scrollY > 30);
+  const h = document.documentElement.scrollHeight - innerHeight;
+  progress.style.width = (scrollY / h * 100) + '%';
+  let cur = '';
+  sections.forEach(s => { if (scrollY >= s.offsetTop - 120) cur = s.id; });
+  $$('.nav-menu a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+}, {passive: true});
+
+/* ---------- Reveal + counters ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  $$('[data-count]', e.target).forEach(countUp);
+}), {threshold: .12});
+function observeAll() { $$('.reveal').forEach(el => { el.style.transitionDelay = (Math.min($$('.reveal', el.parentElement).indexOf(el), 6) * 70) + 'ms'; io.observe(el); }); }
+observeAll();
+function countUp(el) {
+  const target = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now();
+  (function tick(t) {
+    const k = Math.min((t - t0) / 1400, 1), v = Math.round(target * (1 - Math.pow(1 - k, 3)));
+    el.textContent = v + suf; if (k < 1) requestAnimationFrame(tick);
+  })(t0);
+}
+
+/* ---------- Project filter ---------- */
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('.filter'); if (!b) return;
+  $$('.filter').forEach(x => x.classList.toggle('active', x === b));
+  $$('.project').forEach(p => {
+    const show = b.dataset.f === 'all' || p.dataset.cat.split(' ').includes(b.dataset.f);
+    p.classList.toggle('hide', !show);
+    if (show) { p.classList.remove('in'); requestAnimationFrame(() => p.classList.add('in')); }
+  });
+});
+
+/* ---------- Project card spotlight + tilt (desktop only) ---------- */
+if (matchMedia('(hover:hover)').matches) {
+  $('#projectsGrid').addEventListener('pointermove', e => {
+    const c = e.target.closest('.project'); if (!c) return;
+    const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px');
+    c.style.transform = `perspective(900px) rotateY(${(x / r.width - .5) * 6}deg) rotateX(${(.5 - y / r.height) * 6}deg) translateY(-4px)`;
+  });
+  $('#projectsGrid').addEventListener('pointerout', e => { const c = e.target.closest('.project'); if (c) c.style.transform = ''; });
+}
+
+/* ---------- Typed roles ---------- */
+const roles = ['Data Scientist', 'LLM & AI application builder', 'Agricultural Economist', 'Machine-learning researcher', 'Building for Malawian farmers'];
+(function typer() {
+  const el = $('#typed'); let r = 0, i = 0, del = false;
+  (function step() {
+    const w = roles[r];
+    el.textContent = '> ' + w.slice(0, i);
+    if (!del && i === w.length) { del = true; return setTimeout(step, 1600); }
+    if (del && i === 0) { del = false; r = (r + 1) % roles.length; }
+    i += del ? -1 : 1;
+    setTimeout(step, del ? 28 : 65);
+  })();
+})();
+
+/* ---------- Terminal: animated code ---------- */
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// single pass so later rules never touch markup inserted by earlier ones
+const hl = s => s.replace(/(#.*)|("[^"]*"?)|\b(def|return|import|from|for|in|class|await|async)\b|\b(\d+\.?\d*)\b|([\s\S])/g,
+  (m, c, str, k, n, o) => c ? `<span class="tk-c">${esc(c)}</span>` : str ? `<span class="tk-s">${esc(str)}</span>`
+    : k ? `<span class="tk-k">${k}</span>` : n ? `<span class="tk-n">${n}</span>` : esc(o));
+const SNIPPETS = [
+  ['rag_pipeline.py', `# grounded advice for farmers
+def answer(question):
+    vec = embed(question)
+    docs = faiss_index.search(vec, k=5)
+    prompt = build_prompt(question, docs)
+    reply = llama3_70b(prompt)
+    return cite(reply, docs)`, ['embed', 'retrieve', 'augment', 'generate', 'cite', 'answer']],
+  ['mlimieye_train.py', `# groundnut leaf disease CNN
+base = MobileNetV3(weights="imagenet")
+model = Sequential([base, Dense(5)])
+model.fit(leaf_images, labels,
+          epochs=30, validation_split=0.2)
+model.export("mlimieye.tflite")`, ['leaf', 'conv', 'pool', 'dense', 'rust', '0.96']],
+  ['solar_lstm.py', `# day-ahead solar PV forecast
+x = window(irradiance, temp, hours=24)
+net = LSTM(64) >> Dense(1)
+for epoch in range(100):
+    loss = mse(net(x), pv_output)
+    loss.backward()`, ['irradiance', 'LSTM', 'cell', 'forecast', 'kWh', 'MAE']]
+];
+(function code() {
+  const el = $('#code'), title = $('#termTitle'), tokens = $('#tokens');
+  let s = 0, i = 0;
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function next() { s = (s + 1) % SNIPPETS.length; i = 0; title.textContent = SNIPPETS[s][0]; tokens.innerHTML = ''; run(); }
+  function run() {
+    const text = SNIPPETS[s][1];
+    if (i <= text.length) {
+      el.innerHTML = hl(text.slice(0, i));
+      if (i % 18 === 0) addToken();
+      i += reduce ? text.length : 1;
+      setTimeout(run, text[i - 2] === '\n' ? 140 : 24);
+    } else setTimeout(next, 2600);
+  }
+  function addToken() {
+    const w = SNIPPETS[s][2], b = document.createElement('b');
+    b.textContent = w[Math.floor(Math.random() * w.length)];
+    tokens.appendChild(b);
+    while (tokens.scrollWidth > tokens.clientWidth + 2 && tokens.firstChild) tokens.removeChild(tokens.firstChild);
+  }
+  run();
+})();
+
+/* ---------- Mini neural net in terminal ---------- */
+(function miniNet() {
+  const cv = $('#net'), ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height, layers = [4, 6, 6, 3];
+  const nodes = layers.map((n, li) => Array.from({length: n}, (_, k) => ({x: 50 + li * (W - 100) / (layers.length - 1), y: (k + 1) * H / (n + 1)})));
+  const pulses = [];
+  let t = 0;
+  function spawn() {
+    const path = [Math.floor(Math.random() * layers[0])];
+    for (let l = 1; l < layers.length; l++) path.push(Math.floor(Math.random() * layers[l]));
+    pulses.push({path, p: 0});
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1;
+    for (let l = 0; l < nodes.length - 1; l++) for (const a of nodes[l]) for (const b of nodes[l + 1]) {
+      ctx.strokeStyle = 'rgba(56,211,255,.12)'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    const lit = nodes.map(l => l.map(() => 0));
+    for (const pu of pulses) {
+      const seg = Math.min(Math.floor(pu.p), layers.length - 2), f = pu.p - seg;
+      const a = nodes[seg][pu.path[seg]], b = nodes[seg + 1][pu.path[seg + 1]];
+      ctx.strokeStyle = 'rgba(0,224,138,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a.x, a.y);
+      ctx.lineTo(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f); ctx.stroke(); ctx.lineWidth = 1;
+      lit[seg][pu.path[seg]] = 1; if (f > .9) lit[seg + 1][pu.path[seg + 1]] = 1;
+      pu.p += .035;
+    }
+    for (let i = pulses.length - 1; i >= 0; i--) if (pulses[i].p >= layers.length - 1) pulses.splice(i, 1);
+    nodes.forEach((l, li) => l.forEach((n, ni) => {
+      const on = lit[li][ni];
+      ctx.beginPath(); ctx.arc(n.x, n.y, on ? 7 : 5, 0, 7);
+      ctx.fillStyle = on ? '#00e08a' : '#0b2433'; ctx.shadowColor = '#00e08a'; ctx.shadowBlur = on ? 16 : 0; ctx.fill();
+      ctx.shadowBlur = 0; ctx.strokeStyle = on ? '#5dffb4' : '#2f8cff'; ctx.stroke();
     }));
-}
+    if (++t % 18 === 0) spawn();
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
 
-// Smooth scrolling for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
-});
-
-// Navbar background on scroll
-window.addEventListener('scroll', () => {
-    const navbar = document.querySelector('.navbar');
-    if (window.scrollY > 100) {
-        navbar.style.background = 'rgba(255, 255, 255, 0.98)';
-        navbar.style.backdropFilter = 'blur(10px)';
-    } else {
-        navbar.style.background = 'rgba(255, 255, 255, 0.95)';
-        navbar.style.backdropFilter = 'blur(10px)';
+/* ---------- Full-page background: neurons that react to the cursor ---------- */
+(function bg() {
+  const cv = $('#bg'), ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let W, H, dpr, pts = [], mouse = {x: -999, y: -999}, tick = 0, signals = [];
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
+    const n = Math.min(Math.floor(innerWidth * innerHeight / 14000), 110);
+    pts = Array.from({length: n}, () => ({x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35 * dpr, vy: (Math.random() - .5) * .35 * dpr, r: (Math.random() * 1.6 + 1) * dpr, b: Math.random() < .35}));
+  }
+  resize(); addEventListener('resize', resize);
+  addEventListener('pointermove', e => { mouse.x = e.clientX * dpr; mouse.y = e.clientY * dpr; }, {passive: true});
+  addEventListener('pointerleave', () => mouse.x = mouse.y = -999);
+  const LINK = () => 140 * dpr;
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    const L = LINK();
+    for (const p of pts) {
+      if (!reduce) { p.x += p.vx; p.y += p.vy; }
+      if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
+      if (d < 120 * dpr) { p.x += dx / d * 1.4; p.y += dy / d * 1.4; }
     }
-});
-
-// Intersection Observer for animations
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            
-            // Animate skill bars
-            if (entry.target.classList.contains('skill-progress')) {
-                const width = entry.target.getAttribute('data-width');
-                entry.target.style.width = width + '%';
-            }
-            
-            // Animate counters
-            if (entry.target.classList.contains('animate-counter')) {
-                animateCounter(entry.target);
-            }
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      for (let j = i + 1; j < pts.length; j++) {
+        const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < L) {
+          const al = (1 - d / L) * .35;
+          ctx.strokeStyle = (a.b && b.b) ? `rgba(47,140,255,${al})` : `rgba(0,224,138,${al})`;
+          ctx.lineWidth = dpr * .8; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
-    });
-}, observerOptions);
-
-// Observe elements
-document.querySelectorAll('.timeline-item, .skill-progress, .animate-counter, .project-card, .contact-item').forEach(el => {
-    observer.observe(el);
-});
-
-// Counter animation
-function animateCounter(element) {
-    const target = parseInt(element.getAttribute('data-target'));
-    const counter = element.querySelector('.counter');
-    let count = 0;
-    const duration = 2000; // 2 seconds
-    const increment = target / (duration / 16); // 60fps
-
-    const updateCount = () => {
-        count += increment;
-        if (count < target) {
-            counter.textContent = Math.floor(count);
-            requestAnimationFrame(updateCount);
-        } else {
-            counter.textContent = target;
-        }
-    };
-
-    updateCount();
-}
-
-// Initialize skill bars
-document.querySelectorAll('.skill-progress').forEach(bar => {
-    observer.observe(bar);
-});
-
-// Add loading animation
-window.addEventListener('load', () => {
-    document.body.classList.add('loaded');
-});
-
-// Parallax effect for hero section
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const hero = document.querySelector('.hero');
-    if (hero) {
-        hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+      }
+      const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+      if (md < 180 * dpr) { ctx.strokeStyle = `rgba(93,255,180,${(1 - md / (180 * dpr)) * .5})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
     }
-});
-
-// Console greeting
-console.log('🚀 Welcome to Biswick Jeremiah\'s Portfolio!');
-console.log('📊 Data Scientist | Agricultural Economist');
-console.log('🌍 Making impact through data-driven solutions');
-
-// Add touch support for mobile
-document.addEventListener('touchstart', function() {}, true);
+    // travelling signals along links
+    if (!reduce && ++tick % 40 === 0 && pts.length > 2) {
+      const a = pts[Math.floor(Math.random() * pts.length)];
+      let best = null, bd = L;
+      for (const b of pts) { const d = Math.hypot(a.x - b.x, a.y - b.y); if (b !== a && d < bd) { bd = d; best = b; } }
+      if (best) signals.push({a, b: best, f: 0});
+    }
+    signals = signals.filter(s => s.f < 1);
+    for (const s of signals) {
+      s.f += .03;
+      ctx.fillStyle = '#5dffb4'; ctx.shadowColor = '#00e08a'; ctx.shadowBlur = 12 * dpr;
+      ctx.beginPath(); ctx.arc(s.a.x + (s.b.x - s.a.x) * s.f, s.a.y + (s.b.y - s.a.y) * s.f, 2.4 * dpr, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+    }
+    for (const p of pts) { ctx.fillStyle = p.b ? 'rgba(47,140,255,.9)' : 'rgba(0,224,138,.9)'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();

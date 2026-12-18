@@ -1,524 +1,186 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biswick Jeremiah - Data Scientist Agricultural Economist</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biswick Jeremiah | Data Scientist, AI Builder, Agricultural Economist</title>
+<meta name="description" content="Biswick Jeremiah: data scientist and agricultural economist in Malawi building machine-learning models, LLM applications and digital tools for agriculture.">
+<meta name="theme-color" content="#04070a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <h2>Biswick Jeremiah</h2>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="progress" id="progress"></div>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <h1 class="animate-fade-in">Biswick Jeremiah</h1>
-                <h2 class="animate-slide-up">Data Scientist + Agricultural Economist</h2>
-                <p class="animate-slide-up">Agricultural Economist and final-year MSc candidate in Applied Data Science with professional experience in Monitoring and Evaluation, survey management, and data systems.</p>
-                <div class="hero-buttons animate-fade-in">
-                    <a href="#contact" class="btn btn-primary">Get In Touch</a>
-                    <a href="#projects" class="btn btn-secondary">View Projects</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="image-container">
-                    <img src="images/headshot1.jpg" alt="Biswick Jeremiah" class="profile-photo">
-                    <div class="floating-elements">
-                        <div class="floating-element element-1"><i class="fas fa-chart-line"></i></div>
-                        <div class="floating-element element-2"><i class="fas fa-database"></i></div>
-                        <div class="floating-element element-3"><i class="fas fa-leaf"></i></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="scroll-arrow"></div>
-        </div>
-    </section>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="nav-logo"><span class="logo-mark">BJ</span> Biswick Jeremiah</a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="highlight-text">Skilled in applying advanced analytics, econometrics, and machine learning to drive evidence-based decision-making in sustainable energy access and agricultural systems. Dedicated to using rigorous quantitative methods and data-driven approaches to measure impact, validate results, and ensure that innovative AI solutions effectively reach and support vulnerable and underserved communities in Malawi.</p>
-                    
-                    <div class="stats-grid">
-                        <div class="stat-item animate-counter" data-target="5">
-                            <h3><span class="counter">0</span>+</h3>
-                            <p>Projects Completed</p>
-                        </div>
-                        <div class="stat-item animate-counter" data-target="0">
-                            <h3><span class="counter">0</span>+</h3>
-                            <p>Research Papers</p>
-                        </div>
-                        <div class="stat-item animate-counter" data-target="2">
-                            <h3><span class="counter">0</span>+</h3>
-                            <p>Years Experience</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="experience">
-        <div class="container">
-            <h2 class="section-title">Professional Experience</h2>
-            <div class="timeline">
-                <!-- Experience 1 -->
-                <div class="timeline-item animate-slide-left">
-                    <div class="timeline-date">October 2024 – Present</div>
-                    <div class="timeline-content">
-                        <h3>Economics and Data Science Intern</h3>
-                        <h4>Directorate of Research and Outreach, LUANAR, Lilongwe, Malawi</h4>
-                        <ul>
-                            <li>Contributing to stakeholder engagement between the university and development partners, coordinating research collaboration meetings annually</li>
-                            <li>Drafting and reviewing Memoranda of Understanding (MOUs) with partner organizations, ensuring alignment with university research priorities</li>
-                            <li>Designing research instruments and programming questions for multidisciplinary studies in Agricultural food systems</li>
-                            <li>Conducted quality assurance reviews of faculty publications, verifying compliance with journal whitelist requirements</li>
-                            <li>Organizing public lecture series featuring policymakers and researchers</li>
-                            <li>Managing research data systems supporting various projects</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <!-- Experience 2 -->
-                <div class="timeline-item animate-slide-right">
-                    <div class="timeline-date">September 2025</div>
-                    <div class="timeline-content">
-                        <h3>Climate Resilience Research & Data Management Consultant</h3>
-                        <h4>LUANAR / UNDP Malawi, Mzimba & Kasungu Districts, Malawi</h4>
-                        <ul>
-                            <li>Led the digital data collection initiative for the Climate Resilience Initiative Malawi (CRIM II) baseline survey, programming a complex 200+ question instrument using KoboToolbox/ODK</li>
-                            <li>Managed and supervised a large-scale field data collection operation across multiple districts, ensuring adherence to research protocols and ethical guidelines</li>
-                            <li>Performed rigorous data cleaning, validation, and processing on multi-dimensional datasets covering household demographics, climate hazards, adaptation strategies, and agricultural economics</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Experience 3 -->
-                <div class="timeline-item animate-slide-left">
-                    <div class="timeline-date">September – October 2025</div>
-                    <div class="timeline-content">
-                        <h3>Data Management Consultant</h3>
-                        <h4>Agriculture Natural Resources Management Consortium (ANARMAC), Lilongwe, Malawi</h4>
-                        <ul>
-                            <li>Programmed digital questionnaires using KoboToolbox for honey value chain diagnostic study</li>
-                            <li>Managed field data collection operations and supervised data quality assurance</li>
-                            <li>Cleaned and processed survey data</li>
-                            <li>Conducted statistical analysis using Stata for value chain assessment and reporting</li>
-                            <li>Contributed to data-driven insights for national honey production estimates and market analysis</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Experience 4 -->
-                <div class="timeline-item animate-slide-right">
-                    <div class="timeline-date">June – September 2024</div>
-                    <div class="timeline-content">
-                        <h3>Data Manager & Field Supervisor</h3>
-                        <h4>SMARTEX Project, LUANAR, Lilongwe, Malawi</h4>
-                        <ul>
-                            <li>Programmed and optimized survey questionnaires for data collection</li>
-                            <li>Managed survey data, ensuring accuracy and consistency</li>
-                            <li>Supervised 24 enumerators and coordinated field logistics</li>
-                            <li>Assisted in training field staff on data collection techniques</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Experience 5 -->
-                <div class="timeline-item animate-slide-left">
-                    <div class="timeline-date">January – February 2024</div>
-                    <div class="timeline-content">
-                        <h3>Monitoring and Evaluation Intern</h3>
-                        <h4>Ministry of Agriculture, Lilongwe, Malawi</h4>
-                        <ul>
-                            <li>Collected, calculated, and visualized monthly farmgate prices to support agricultural market monitoring and reporting</li>
-                            <li>Assisted in drafting loose minutes and preparing summaries for internal meetings and stakeholder engagements</li>
-                            <li>Supported the Monitoring and Evaluation unit with data entry, cleaning, and basic analysis for policy-related assessments</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Experience 6 -->
-                <div class="timeline-item animate-slide-right">
-                    <div class="timeline-date">July – August 2023</div>
-                    <div class="timeline-content">
-                        <h3>Research Intern</h3>
-                        <h4>Malawi National Planning Commission (NPC), Lilongwe, Malawi</h4>
-                        <ul>
-                            <li>Conducted econometric analysis on national economic policies using Stata and International Futures Software (IFS)</li>
-                            <li>Assisted in child poverty analysis and policy impact assessments</li>
-                            <li>Engaged with government and NGO stakeholders for data-driven policy recommendations</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Education Section -->
-    <section id="education" class="education">
-        <div class="container">
-            <h2 class="section-title">Education</h2>
-            <div class="education-grid">
-                <div class="education-item animate-scale">
-                    <div class="education-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <h3>Master of Science in Applied Data Science</h3>
-                    <h4>Lilongwe University of Agriculture and Natural Resources (LUANAR), Lilongwe, Malawi</h4>
-                    <p class="education-date">September 2024 – May 2026</p>
-                    <p class="education-focus">Environment and Climate Change Modeling</p>
-                </div>
-                
-                <div class="education-item animate-scale">
-                    <div class="education-icon">
-                        <i class="fas fa-university"></i>
-                    </div>
-                    <h3>Bachelor of Science in Agricultural Economics (Credit)</h3>
-                    <h4>Lilongwe University of Agriculture and Natural Resources (LUANAR), Lilongwe, Malawi</h4>
-                    <p class="education-date">2019 – 2024</p>
-                </div>
-
-                <div class="education-item animate-scale">
-                    <div class="education-icon">
-                        <i class="fas fa-school"></i>
-                    </div>
-                    <h3>Malawi School Certificate of Education</h3>
-                    <h4>Zingwangwa Secondary School, Blantyre, Malawi</h4>
-                    <p class="education-date">2014 – 2018</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">Core Competencies</h2>
-            <div class="skills-grid">
-                <div class="skill-category animate-fade-in">
-                    <div class="skill-header">
-                        <i class="fas fa-chart-bar"></i>
-                        <h3>Data Science & Analytics</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-name">Python</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="90"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">R</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Stata</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="80"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">SPSS</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="75"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Excel</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="88"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="skill-category animate-fade-in">
-                    <div class="skill-header">
-                        <i class="fas fa-laptop-code"></i>
-                        <h3>Programming & Tools</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-name">JavaScript</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="70"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">SQL</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="82"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">HTML/CSS</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="78"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">KoboToolbox</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="95"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Survey Solutions</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="90"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="skill-category animate-fade-in">
-                    <div class="skill-header">
-                        <i class="fas fa-file-alt"></i>
-                        <h3>Reporting & Documentation</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-name">LaTeX</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Overleaf</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="80"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">MS PowerPoint</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="88"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">MS Word</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="90"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Data Visualization</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="83"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-<!-- Projects & Achievements Section -->
-<section id="projects" class="projects">
-    <div class="container">
-        <h2 class="section-title">Projects & Achievements</h2>
-        <div class="projects-grid">
-            <!-- Project 1 -->
-            <div class="project-card animate-scale">
-                <div class="project-icon">
-                    <i class="fas fa-robot"></i>
-                </div>
-                <h3>AI-enabled Groundnut Pest Prediction</h3>
-                <p class="project-date">June 2025 – Ongoing</p>
-                <p>Awarded CARP-E Grant under ACE II-APA, African Center of Excellence in Agricultural Policy Analysis. 
-                    Ongoing project on AI-enabled groundnut pest and disease prediction for smallholder farmers.</p>
-                <div class="project-tags">
-                    <span class="tag">Machine Learning</span>
-                    <span class="tag">Python</span>
-                    <span class="tag">Deep Learning</span>
-                </div>
-            </div>
-
-            <!-- Project 2 -->
-            <div class="project-card animate-scale">
-                <div class="project-icon">
-                    <i class="fas fa-robot"></i>
-                </div>
-                <h3>AI Agricultural Advisory Platform</h3>
-                <p class="project-date">March 2025 – Ongoing</p>
-                <p>Developed an AI-powered agricultural advisory platform using a Retrieval-Augmented Generation (RAG) architecture. 
-                    The system combines FAISS vector search, NVIDIA embeddings, and a curated agricultural knowledge base with 
-                    LLaMA 3.1 (70B) to deliver accurate, localized, and context-aware recommendations for Malawian farmers.</p>
-                <div class="project-tags">
-                    <span class="tag">Machine Learning</span>
-                    <span class="tag">Python</span>
-                    <span class="tag">AI</span>
-                    <span class="tag">RAG</span>
-                    <span class="tag">LLaMA 3.1</span>
-                    <span class="tag">Agriculture</span>
-                </div>
-            </div>
-
-            <!-- Achievement 1 -->
-            <div class="project-card animate-scale">
-                <div class="project-icon">
-                    <i class="fas fa-users"></i>
-                </div>
-                <h3>Undergraduate Research Team</h3>
-                <p class="project-date">September 2023 – June 2024</p>
-                <p>Founded an undergraduate Research Team at Bunda Economics Association, LUANAR. Successfully organized 3 trainings involving various stakeholders.</p>
-                <div class="project-tags">
-                    <span class="tag">Leadership</span>
-                    <span class="tag">Research</span>
-                    <span class="tag">Training</span>
-                </div>
-            </div>
-
-            <!-- Achievement 2 -->
-            <div class="project-card animate-scale">
-                <div class="project-icon">
-                    <i class="fas fa-trophy"></i>
-                </div>
-                <h3>Grants & Awards</h3>
-                <p class="project-date">2025</p>
-                <div class="achievement-list">
-                    <p><strong>CARP-E Grant</strong> - Awarded under ACE II-APA, African Center of Excellence in Agricultural Policy Analysis</p>
-                </div>
-            </div>
-
-            <!-- Achievement 3 -->
-            <div class="project-card animate-scale">
-                <div class="project-icon">
-                    <i class="fas fa-certificate"></i>
-                </div>
-                <h3>Trainings & Certifications</h3>
-                <div class="certifications-list">
-                    <p><strong>2025:</strong> Data Collection and Machine Learning, LUANAR</p>
-                    <p><strong>2025:</strong> Data Science Hackathon, LUANAR</p>
-                    <p><strong>2024:</strong> Introduction to Data Science with Python, LUANAR</p>
-                    <p><strong>2024:</strong> School of Climate Change, Oxford Climate Society</p>
-                    <p><strong>2019:</strong> Indabax Malawi: Data Science and Machine Learning, UNIMA (The Polytechnic)</p>
-                </div>
-            </div>
-
-            <!-- Achievement 4 -->
-            <div class="project-card animate-scale">
-                <div class="project-icon">
-                    <i class="fas fa-chart-line"></i>
-                </div>
-                <h3>Research Contributions</h3>
-                <p class="project-date">2023-2025</p>
-                <div class="achievement-list">
-                    <p>Contributed to multiple research projects in agricultural economics and data science</p>
-                    <p>Presented findings to stakeholders and academic audiences</p>
-                    <p>Collaborated with international organizations including UNDP</p>
-                </div>
-            </div>
-        </div>
+<header id="home" class="hero">
+  <div class="hero-container">
+    <div class="hero-content">
+      <p class="eyebrow"><span class="pulse-dot"></span> Open to research, AI and data collaborations</p>
+      <h1>Hi, I'm <span class="grad">Biswick Jeremiah</span></h1>
+      <h2 class="typed-line"><span id="typed"></span><span class="caret">|</span></h2>
+      <p class="lead">I build and test digital tools for Malawian agriculture: machine-learning models, LLM applications, survey and data systems that turn research into advice farmers and policy makers can use.</p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">See my projects <i class="fas fa-arrow-right"></i></a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+      <div class="hero-social">
+        <a href="https://github.com/Biswick-Jeremiah" aria-label="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/in/biswick-jeremiah" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+        <a href="mailto:biswickjeremia@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
     </div>
+
+    <div class="hero-visual">
+      <div class="photo-wrap">
+        <div class="photo-ring"></div>
+        <img src="images/profile.jpg" alt="Biswick Jeremiah" class="profile-photo" width="320" height="320">
+        <span class="chip chip-1"><i class="fas fa-brain"></i> LLMs</span>
+        <span class="chip chip-2"><i class="fas fa-leaf"></i> AgriTech</span>
+        <span class="chip chip-3"><i class="fas fa-chart-line"></i> ML</span>
+      </div>
+      <div class="terminal" aria-label="Animated code and neural network">
+        <div class="term-bar"><i></i><i></i><i></i><span id="termTitle">rag_pipeline.py</span></div>
+        <pre class="term-code"><code id="code"></code><span class="caret">▌</span></pre>
+        <canvas id="net" width="440" height="140" aria-hidden="true"></canvas>
+        <div class="tokens" id="tokens" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+  <a href="#about" class="scroll-indicator" aria-label="Scroll down"><span></span></a>
+</header>
+
+
+<section class="partners" aria-label="Institutions and partners">
+  <p class="partners-label">Work and research with</p>
+  <div class="marquee"><div class="marquee-track" id="marquee"><div class="partner" title="Lilongwe University of Agriculture and Natural Resources"><img src="images/logos/luanar-hd.png" alt="LUANAR logo"></div><div class="partner" title="African Centre of Excellence in Agricultural Policy Analysis"><img src="images/logos/apa-hd.png" alt="ACE II APA logo"></div><div class="partner" title="MwAPATA Institute"><img src="images/logos/mwapata-hd.png" alt="MwAPATA Institute logo"></div><div class="partner" title="National Commission for Science and Technology, Malawi"><img src="images/logos/ncst-hd.png" alt="NCST logo"></div><div class="partner" title="IMAGRI"><img src="images/logos/imagri-hd.png" alt="IMAGRI logo"></div><div class="partner" title="Nthawi Farms"><img src="images/logos/nthawi-hd.png" alt="Nthawi Farms logo"></div></div></div>
 </section>
-    
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item animate-slide-left">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>Location</h3>
-                            <p>Lilongwe, Malawi</p>
-                        </div>
-                    </div>
-                    <div class="contact-item animate-slide-up">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>Phone</h3>
-                            <p>+265-882-324-332</p>
-                            <p>+265-993-095-655</p>
-                        </div>
-                    </div>
-                    <div class="contact-item animate-slide-right">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>Email</h3>
-                            <p>biswickjeremia@gmail.com</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="social-links">
-                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
-                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Biswick Jeremiah. All rights reserved.</p>
-        </div>
-    </footer>
+<section id="about" class="section">
+  <div class="container">
+    <h2 class="section-title"><span>01</span> About me</h2>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p class="highlight">Data scientist and agricultural economist working across the full research cycle: questionnaire and CAPI design, field data quality, econometric and machine-learning analysis in R, Stata and Python, and policy reporting.</p>
+        <p>I am an MSc Applied Data Science student at LUANAR and Co-Principal Investigator on a competitive AI research grant. I work with Renai Labs on university-private sector collaboration, and I build LLM applications, fine-tune models and ship web and mobile tools that run where internet is poor.</p>
+        <ul class="focus-list">
+          <li><i class="fas fa-check"></i> Predictive modelling: Random Forest, LSTM, CNN</li>
+          <li><i class="fas fa-check"></i> LLMs, RAG systems and custom AI applications</li>
+          <li><i class="fas fa-check"></i> Plant-disease detection, traceability and food-safety risk</li>
+          <li><i class="fas fa-check"></i> Survey systems: KoboToolbox, ODK, Survey Solutions</li>
+        </ul>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><b data-count="10" data-suffix="+">0</b><span>Projects built</span></div>
+        <div class="stat"><b data-count="3" data-suffix="">0</b><span>Funded AI / research projects</span></div>
+        <div class="stat"><b data-count="24" data-suffix="">0</b><span>Enumerators supervised</span></div>
+        <div class="stat"><b data-count="400" data-suffix="">0</b><span>Household baseline delivered</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <script src="script.js"></script>
+<section id="projects" class="section">
+  <div class="container">
+    <h2 class="section-title"><span>02</span> Projects</h2>
+    <p class="section-sub reveal">Funded research, AI products and working software.</p>
+    <div class="filters reveal" id="filters">
+      <button class="filter active" data-f="all">All</button>
+      <button class="filter" data-f="ai">AI &amp; LLMs</button>
+      <button class="filter" data-f="ml">Machine learning</button>
+      <button class="filter" data-f="web">Web &amp; mobile</button>
+      <button class="filter" data-f="research">Research</button>
+    </div>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </div>
+</section>
+
+<section id="stack" class="section">
+  <div class="container">
+    <h2 class="section-title"><span>03</span> Tech stack</h2>
+    <div class="stack-grid" id="stackGrid"></div>
+  </div>
+</section>
+
+<section id="experience" class="section">
+  <div class="container">
+    <h2 class="section-title"><span>04</span> Experience</h2>
+    <div class="timeline" id="timeline"></div>
+    <h3 class="sub-title reveal">Consultancy &amp; survey assignments</h3>
+    <div class="cards-3" id="consult"></div>
+  </div>
+</section>
+
+<section id="education" class="section">
+  <div class="container">
+    <h2 class="section-title"><span>05</span> Education &amp; learning</h2>
+    <div class="cards-3">
+      <div class="card reveal"><div class="icon"><i class="fas fa-graduation-cap"></i></div>
+        <h3>MSc Applied Data Science</h3><p class="meta">LUANAR · 2024 – 2027 · Ongoing</p>
+        <p>Environment and Climate Change Modelling. Capstone: predictive analytics framework for solar energy in Malawi, with Random Forest and LSTM day-ahead PV forecasting linked to electricity cost modelling and solar–hydropower mapping in QGIS.</p></div>
+      <div class="card reveal"><div class="icon"><i class="fas fa-university"></i></div>
+        <h3>BSc Agricultural Economics (Credit)</h3><p class="meta">LUANAR · 2019 – 2024</p>
+        <p>Econometrics, agricultural policy and value-chain analysis.</p></div>
+      <div class="card reveal"><div class="icon"><i class="fas fa-certificate"></i></div>
+        <h3>Training &amp; certifications</h3>
+        <ul class="plain">
+          <li><b>2025</b> Hydro-extreme events analysis in R, UNIMA</li>
+          <li><b>2025</b> Data Collection and Machine Learning, LUANAR</li>
+          <li><b>2025</b> School of Climate Change, Oxford Climate Society</li>
+          <li><b>2024</b> Intro to Data Science with Python, LUANAR</li>
+          <li><b>2019</b> IndabaX Malawi: Data Science and ML</li>
+        </ul></div>
+    </div>
+    <h3 class="sub-title reveal">Reports &amp; working papers</h3>
+    <div class="cards-3">
+      <div class="card reveal"><div class="icon"><i class="fas fa-file-lines"></i></div><h3>Socioeconomic Assessment of Improved Amaranth Varieties</h3><p class="meta">2026 · Technical report, LUANAR (FOODMA) · Lead contributor</p><p>Mzimba, Kasungu and Salima districts, Malawi.</p></div>
+      <div class="card reveal"><div class="icon"><i class="fas fa-file-pen"></i></div><h3>Diffusion, Adoption and Commercialization of Improved Amaranth Varieties</h3><p class="meta">In preparation · Co-authored working paper · Leading analysis and writing</p><p>Malawian smallholder systems.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="container">
+    <h2 class="section-title"><span>06</span> Get in touch</h2>
+    <div class="contact-box reveal">
+      <div>
+        <h3>Let's build something useful.</h3>
+        <p>Research collaboration, AI tooling for agriculture, data systems or analysis: send a message.</p>
+        <div class="contact-links">
+          <a href="mailto:biswickjeremia@gmail.com"><i class="fas fa-envelope"></i> biswickjeremia@gmail.com</a>
+          <a href="tel:+265882324332"><i class="fas fa-phone"></i> +265 882 324 332</a>
+          <a href="tel:+265993095655"><i class="fas fa-phone"></i> +265 993 095 655</a>
+          <a href="https://linkedin.com/in/biswick-jeremiah" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> linkedin.com/in/biswick-jeremiah</a>
+          <a href="https://github.com/Biswick-Jeremiah" target="_blank" rel="noopener"><i class="fab fa-github"></i> github.com/Biswick-Jeremiah</a>
+          <span><i class="fas fa-location-dot"></i> Lilongwe, Malawi</span>
+        </div>
+      </div>
+      <a class="btn btn-primary big" href="mailto:biswickjeremia@gmail.com?subject=Hello%20Biswick">Send an email <i class="fas fa-paper-plane"></i></a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="container"><p>&copy; <span id="year">2026</span> Biswick Jeremiah · Lilongwe, Malawi</p></div></footer>
+
+<script src="script.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
